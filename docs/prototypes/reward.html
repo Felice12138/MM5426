@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Reward — Petally</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="demo-banner"><strong>Demo Mode</strong> — Simulated data. Transactions are not written on-chain.</div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="name">Petally</div>
+        <div class="sub">A Trusted Health Passport for Every Pet</div>
+      </div>
+      <nav>
+        <a class="nav-link" data-page="home" href="home.html">Home</a>
+        <a class="nav-link" data-page="pet-access" href="pet-access.html">Pet &amp; Access</a>
+        <a class="nav-link" data-page="health-proof" href="health-proof.html">Health Proof</a>
+        <a class="nav-link" data-page="reward" href="reward.html">Reward</a>
+      </nav>
+    </aside>
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <span class="chip mono" id="wallet-address">0x742d…8f3a</span>
+          <span class="chip network-ok">PowerBlocks</span>
+          <label>
+            <span style="font-size:12px;color:var(--color-text-muted);margin-right:6px;">Demo Persona</span>
+            <select class="persona-select" id="demo-persona">
+              <option value="owner">Pet Owner</option>
+              <option value="ai">AI Service</option>
+              <option value="vet">Veterinarian</option>
+              <option value="insurer">Insurer</option>
+              <option value="admin" selected>Platform Admin</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn-secondary" id="btn-disconnect">Disconnect</button>
+      </header>
+      <main class="app-content">
+        <h1 class="page-title">Reward</h1>
+        <p class="page-desc">Distribute $PET tokens for verified data contributions. Admin persona required.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Distribute Reward</h2>
+            <div class="form-group">
+              <label>Recipient Wallet</label>
+              <input type="text" class="mono" value="0x742d35Cc6634C0532925a3b844Bc454e4438f3a">
+            </div>
+            <div class="form-group">
+              <label>Contribution Proof Hash</label>
+              <input type="text" class="mono" value="0x4d8e…1c07">
+            </div>
+            <div class="form-group">
+              <label>Reward Amount ($PET)</label>
+              <input type="number" value="100">
+            </div>
+            <button type="button" class="btn-primary" style="margin-top:0" data-simulate-tx data-target="tx-reward" data-fn="distributeReward()">Distribute Reward</button>
+          </div>
+
+          <div class="card">
+            <h2>About $PET Rewards</h2>
+            <p style="font-size:14px;color:var(--color-text-muted);line-height:1.7;">
+              Pet owners who allow anonymized data for research may receive $PET tokens after off-chain contribution review.
+              Rewards are recorded on-chain via the Reward contract.
+            </p>
+            <p style="font-size:13px;color:var(--color-demo);margin-top:16px;font-weight:500;">
+              Demo Persona: Platform Admin — not on-chain role enforcement.
+            </p>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Reward History</h2>
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Recipient</th>
+                <th>Amount</th>
+                <th>Proof Hash</th>
+                <th>Date</th>
+                <th>Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="mono">0x742d…8f3a</td>
+                <td>100 $PET</td>
+                <td class="mono">0x4d8e…1c07</td>
+                <td>2026-06-30</td>
+                <td><span class="badge badge-active">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td class="mono">0x742d…8f3a</td>
+                <td>50 $PET</td>
+                <td class="mono">0x2b1a…9f33</td>
+                <td>2026-06-15</td>
+                <td><span class="badge badge-active">Confirmed</span></td>
+              </tr>
+              <tr>
+                <td class="mono">0x9e44…2c11</td>
+                <td>75 $PET</td>
+                <td class="mono">0x8c77…4e22</td>
+                <td>2026-06-01</td>
+                <td><span class="badge badge-active">Confirmed</span></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <div class="tx-feedback" id="tx-reward">
+          <div class="tx-feedback-header">Transaction — Reward.distributeReward()</div>
+          <div class="tx-steps">
+            <div class="tx-step">Awaiting Signature</div>
+            <div class="tx-step">Pending</div>
+            <div class="tx-step">Success</div>
+          </div>
+          <div class="tx-detail">Ready to submit.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>initAppPage('reward');</script>
+</body>
+</html>

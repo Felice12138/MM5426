@@ -1,0 +1,159 @@
+{
+  "project": "Petally (MM5426_GroupProject)",
+  "project_type": "web",
+  "created": "2026-06-30",
+  "source_files": {
+    "prd": "docs/PRD.md",
+    "plan": "docs/Plan.md",
+    "api_contracts": "docs/api-contracts.md",
+    "prototypes": "docs/prototypes/"
+  },
+  "runtime": {
+    "frontend_dev_port_agent": 5199,
+    "frontend_dev_port_user": 5175,
+    "note": "Frontend-only MVP; no backend in V1"
+  },
+  "external_services": [
+    {
+      "name": "PowerBlocks",
+      "required": false,
+      "config_keys": ["VITE_CHAIN_ID", "VITE_RPC_URL", "VITE_EXPLORER_URL"],
+      "tester_access_required": "RPC + test wallets with native currency",
+      "fallback_allowed": true,
+      "status": "fallback"
+    },
+    {
+      "name": "Smart Contracts (4)",
+      "required": false,
+      "config_keys": ["VITE_PET_REGISTRY_ADDRESS", "VITE_ACCESS_CONTROL_ADDRESS", "VITE_HEALTH_PROOF_ADDRESS", "VITE_REWARD_ADDRESS"],
+      "tester_access_required": "Deployed ABIs + addresses on PowerBlocks",
+      "fallback_allowed": true,
+      "status": "fallback"
+    },
+    {
+      "name": "Browser Wallet",
+      "required": true,
+      "config_keys": [],
+      "tester_access_required": "MetaMask or Demo Adapter",
+      "fallback_allowed": true,
+      "status": "fallback"
+    },
+    {
+      "name": "Hash Service",
+      "required": true,
+      "config_keys": [],
+      "tester_access_required": "None — SHA-256 in browser",
+      "fallback_allowed": false,
+      "status": "confirmed"
+    },
+    {
+      "name": "LLM / AI",
+      "required": false,
+      "config_keys": [],
+      "tester_access_required": "None in V1",
+      "fallback_allowed": true,
+      "status": "fallback"
+    }
+  ],
+  "system_experience_notes": [
+    "Frontend-only: no backend tasks; skip pycore infrastructure",
+    "Mock data must match api-contracts.md; centralize in frontend/src/mocks/",
+    "Demo Mode: no fake Explorer links when VITE_USE_MOCK=true",
+    "Fixed-height containers: reserve 20% buffer (harness-experience 2026-05-22)"
+  ],
+  "tasks": [
+    {
+      "id": "T-001",
+      "title": "Frontend scaffold + design tokens + routing",
+      "type": "frontend",
+      "status": "passed",
+      "user_gate": false,
+      "priority": 1,
+      "dependencies": []
+    },
+    {
+      "id": "T-002",
+      "title": "Service layer: Wallet, Hash, Mock contracts, stores",
+      "type": "frontend",
+      "status": "passed",
+      "user_gate": false,
+      "priority": 2,
+      "dependencies": ["T-001"]
+    },
+    {
+      "id": "T-003",
+      "title": "Global components: AppShell, DemoBanner, TxFeedback, PersonaSelect",
+      "type": "frontend",
+      "status": "passed",
+      "user_gate": false,
+      "priority": 3,
+      "dependencies": ["T-002"]
+    },
+    {
+      "id": "T-004",
+      "title": "Landing + Home pages",
+      "type": "frontend",
+      "status": "passed",
+      "user_gate": false,
+      "priority": 4,
+      "dependencies": ["T-003"]
+    },
+    {
+      "id": "T-005",
+      "title": "Pet & Access page + Health Passport Card",
+      "type": "frontend",
+      "status": "passed",
+      "user_gate": false,
+      "priority": 5,
+      "dependencies": ["T-004"]
+    },
+    {
+      "id": "T-006",
+      "title": "Health Proof page",
+      "type": "frontend",
+      "status": "passed",
+      "user_gate": false,
+      "priority": 6,
+      "dependencies": ["T-005"]
+    },
+    {
+      "id": "T-007",
+      "title": "Reward page",
+      "type": "frontend",
+      "status": "passed",
+      "user_gate": false,
+      "priority": 7,
+      "dependencies": ["T-006"]
+    },
+    {
+      "id": "T-008",
+      "title": "Frontend Mock MVP — user UI/UX acceptance",
+      "type": "frontend",
+      "description": "User validates full 5-page Mock demo against prototypes. See docs/startup.md.",
+      "acceptanceCriteria": [
+        "Connect wallet from Landing and navigate all 5 pages via sidebar",
+        "Demo Persona dropdown shows Owner, AI Service, Vet, Insurer, Admin",
+        "Demo Mode banner visible; no fake Explorer links",
+        "Health Passport card matches prototype polish"
+      ],
+      "status": "passed",
+      "user_gate": true,
+      "priority": 8,
+      "dependencies": ["T-007"],
+      "blocked": false,
+      "completedNote": "User accepted frontend-only Mock MVP (2026-07-04)"
+    },
+    {
+      "id": "T-009",
+      "title": "Live PowerBlocks + contract integration",
+      "type": "integration",
+      "description": "Requires ABI JSON + deployed addresses from user.",
+      "status": "cancelled",
+      "user_gate": true,
+      "priority": 9,
+      "dependencies": ["T-008"],
+      "blocked": false,
+      "cancelledReason": "User scope: frontend pages only; Mock demo sufficient"
+    }
+  ]
+}

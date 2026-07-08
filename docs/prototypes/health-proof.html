@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Proof — Petally</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="demo-banner"><strong>Demo Mode</strong> — Simulated data. Transactions are not written on-chain.</div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="name">Petally</div>
+        <div class="sub">A Trusted Health Passport for Every Pet</div>
+      </div>
+      <nav>
+        <a class="nav-link" data-page="home" href="home.html">Home</a>
+        <a class="nav-link" data-page="pet-access" href="pet-access.html">Pet &amp; Access</a>
+        <a class="nav-link" data-page="health-proof" href="health-proof.html">Health Proof</a>
+        <a class="nav-link" data-page="reward" href="reward.html">Reward</a>
+      </nav>
+    </aside>
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <span class="chip mono" id="wallet-address">0x742d…8f3a</span>
+          <span class="chip network-ok">PowerBlocks</span>
+          <label>
+            <span style="font-size:12px;color:var(--color-text-muted);margin-right:6px;">Demo Persona</span>
+            <select class="persona-select" id="demo-persona">
+              <option value="owner">Pet Owner</option>
+              <option value="ai" selected>AI Service</option>
+              <option value="vet">Veterinarian</option>
+              <option value="insurer">Insurer</option>
+              <option value="admin">Platform Admin</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn-secondary" id="btn-disconnect">Disconnect</button>
+      </header>
+      <main class="app-content">
+        <h1 class="page-title">Health Proof</h1>
+        <p class="page-desc">Submit AI alerts and medical record proofs. Verify integrity against on-chain hashes.</p>
+
+        <div class="grid-2">
+          <div class="card">
+            <div class="tabs">
+              <button type="button" class="tab active" data-panel="panel-ai">AI Alert</button>
+              <button type="button" class="tab" data-panel="panel-medical">Medical Record</button>
+            </div>
+            <div id="panel-ai" class="tab-panel">
+              <div class="form-group">
+                <label>Pet ID</label>
+                <input type="text" value="PET-00042">
+              </div>
+              <div class="form-group">
+                <label>Mock Payload (JSON)</label>
+                <textarea>{"heartRate":142,"alert":"Elevated HR","ts":"2026-06-30T10:00:00Z"}</textarea>
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Event ID</label>
+                  <input type="text" class="mono" value="evt-a1b2-c3d4">
+                </div>
+                <div class="form-group">
+                  <label>AI Model Version</label>
+                  <input type="text" value="v1.0-demo">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Alert Hash Preview</label>
+                <input type="text" class="mono" readonly value="0x7e4b…2f91">
+              </div>
+              <button type="button" class="btn-primary" style="margin-top:0" data-simulate-tx data-target="tx-proof" data-fn="submitAIAlertProof()">Submit AI Alert Proof</button>
+            </div>
+            <div id="panel-medical" class="tab-panel hidden">
+              <div class="form-group">
+                <label>Pet ID</label>
+                <input type="text" value="PET-00042">
+              </div>
+              <div class="form-group">
+                <label>Medical Record (Mock JSON)</label>
+                <textarea>{"diagnosis":"Mild gastritis","treatment":"Diet change","vet":"Dr. Chen"}</textarea>
+              </div>
+              <div class="form-group">
+                <label>Medical Record Hash Preview</label>
+                <input type="text" class="mono" readonly value="0x9c21…8a44">
+              </div>
+              <button type="button" class="btn-primary" style="margin-top:0" data-simulate-tx data-target="tx-proof" data-fn="submitMedicalRecordProof()">Submit Medical Proof</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <h2>Verify Proof</h2>
+            <p style="font-size:13px;color:var(--color-text-muted);margin-bottom:16px;">Insurer persona — compare off-chain material against on-chain proof.</p>
+            <div class="form-group">
+              <label>Pet ID</label>
+              <input type="text" value="PET-00042">
+            </div>
+            <div class="form-group">
+              <label>Claim Material Hash</label>
+              <input type="text" class="mono" value="0x9c21…8a44">
+            </div>
+            <button type="button" class="btn-primary" style="margin-top:0;margin-bottom:20px" id="btn-verify">Verify Proof</button>
+            <div class="verify-result hidden" id="verify-result">
+              <span class="badge-match">MATCH</span>
+              <p style="margin-top:12px;font-size:14px;color:var(--color-text-muted);">Off-chain hash matches on-chain medical record proof.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="card">
+          <h2>Proof History</h2>
+          <div class="timeline">
+            <div class="timeline-item">
+              <h4>AI Alert — Elevated Heart Rate</h4>
+              <p class="meta mono">Event evt-a1b2-c3d4 · Hash 0x7e4b…2f91 · 2026-06-28 14:22</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Medical Record — Mild Gastritis</h4>
+              <p class="meta mono">Event evt-m5n6-o7p8 · Hash 0x9c21…8a44 · 2026-06-29 09:15</p>
+            </div>
+            <div class="timeline-item">
+              <h4>Verification — Claim Match</h4>
+              <p class="meta mono">Verified by Insurer · 2026-06-30 11:00</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="tx-feedback" id="tx-proof">
+          <div class="tx-feedback-header">Transaction — HealthProof</div>
+          <div class="tx-steps">
+            <div class="tx-step">Awaiting Signature</div>
+            <div class="tx-step">Pending</div>
+            <div class="tx-step">Success</div>
+          </div>
+          <div class="tx-detail">Ready to submit.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>
+    initAppPage('health-proof');
+    document.getElementById('btn-verify')?.addEventListener('click', () => {
+      document.getElementById('verify-result')?.classList.remove('hidden');
+    });
+  </script>
+</body>
+</html>

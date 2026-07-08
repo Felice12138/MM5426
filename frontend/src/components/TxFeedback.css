@@ -1,0 +1,88 @@
+.tx-feedback {
+  background: var(--color-surface);
+  border: 1px solid var(--color-border);
+  border-radius: var(--radius-card);
+  padding: 20px;
+  margin-bottom: 24px;
+}
+
+.tx-steps {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-bottom: 16px;
+}
+
+.tx-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  opacity: 0.4;
+  transition: opacity 0.3s;
+}
+
+.tx-step.active {
+  opacity: 1;
+}
+
+.step-dot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--color-border);
+  transition: background 0.3s;
+}
+
+.tx-step.active .step-dot {
+  background: var(--color-primary);
+}
+
+.tx-line {
+  flex: 1;
+  height: 2px;
+  background: var(--color-border);
+  max-width: 60px;
+}
+
+.tx-step span {
+  font-size: 12px;
+  color: var(--color-text-muted);
+  font-weight: 500;
+}
+
+.tx-message {
+  text-align: center;
+  font-size: 14px;
+  color: var(--color-text);
+  margin-bottom: 8px;
+}
+
+.tx-message a {
+  color: var(--color-primary);
+  text-decoration: none;
+  font-size: 13px;
+}
+
+.tx-message a:hover {
+  text-decoration: underline;
+}
+
+.tx-error {
+  color: var(--color-error);
+}
+
+.tx-details {
+  text-align: center;
+  font-size: 12px;
+  color: var(--color-text-muted);
+}
+
+.tx-success {
+  border-color: var(--color-verified);
+}
+
+.tx-failed {
+  border-color: var(--color-error);
+}

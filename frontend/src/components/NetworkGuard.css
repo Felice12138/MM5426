@@ -1,0 +1,25 @@
+.network-guard {
+  background: rgba(217, 119, 6, 0.1);
+  border: 1px solid rgba(217, 119, 6, 0.3);
+  border-radius: var(--radius-card);
+  padding: 16px;
+  margin-bottom: 24px;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.network-guard-icon {
+  font-size: 24px;
+}
+
+.network-guard-title {
+  font-weight: 600;
+  color: var(--color-warning);
+  margin-bottom: 4px;
+}
+
+.network-guard-message {
+  font-size: 14px;
+  color: var(--color-text-muted);
+}

@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Pet &amp; Access — Petally</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="demo-banner"><strong>Demo Mode</strong> — Simulated data. Transactions are not written on-chain.</div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="name">Petally</div>
+        <div class="sub">A Trusted Health Passport for Every Pet</div>
+      </div>
+      <nav>
+        <a class="nav-link" data-page="home" href="home.html">Home</a>
+        <a class="nav-link" data-page="pet-access" href="pet-access.html">Pet &amp; Access</a>
+        <a class="nav-link" data-page="health-proof" href="health-proof.html">Health Proof</a>
+        <a class="nav-link" data-page="reward" href="reward.html">Reward</a>
+      </nav>
+    </aside>
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <span class="chip mono" id="wallet-address">0x742d…8f3a</span>
+          <span class="chip network-ok">PowerBlocks</span>
+          <label>
+            <span style="font-size:12px;color:var(--color-text-muted);margin-right:6px;">Demo Persona</span>
+            <select class="persona-select" id="demo-persona">
+              <option value="owner">Pet Owner</option>
+              <option value="ai">AI Service</option>
+              <option value="vet">Veterinarian</option>
+              <option value="insurer">Insurer</option>
+              <option value="admin">Platform Admin</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn-secondary" id="btn-disconnect">Disconnect</button>
+      </header>
+      <main class="app-content">
+        <h1 class="page-title">Pet &amp; Access</h1>
+        <p class="page-desc">Register your pet's on-chain identity and manage access for vets and insurers.</p>
+
+        <div class="grid-2">
+          <div>
+            <div class="passport-card">
+              <div class="passport-stamp">VERIFIED</div>
+              <div class="passport-header">
+                <div class="passport-icon">
+                  <svg viewBox="0 0 24 24"><path d="M12 2C9 2 6.5 4 6 7c-.5 3 .5 5 2 6.5L12 22l4-8.5c1.5-1.5 2.5-3.5 2-6.5-.5-3-3-5-6-5zm0 8a2 2 2 0 110-4 2 2 0 010 4z"/></svg>
+                </div>
+                <div class="passport-meta">
+                  <h3>Max</h3>
+                  <p class="species">Golden Retriever · 3 years</p>
+                </div>
+              </div>
+              <div class="passport-row"><span class="label">Health Passport</span><span class="value">#PET-00042</span></div>
+              <div class="passport-row"><span class="label">Owner</span><span class="value mono">0x742d…8f3a</span></div>
+              <div class="passport-row"><span class="label">Profile Hash</span><span class="value mono">0xa3f8…91c2</span></div>
+              <div class="passport-row"><span class="label">NFT Passport ID</span><span class="value">#HP-8842</span></div>
+            </div>
+          </div>
+
+          <div>
+            <div class="card">
+              <h2>Register Pet</h2>
+              <div class="form-group">
+                <label>Pet Name</label>
+                <input type="text" value="Max" placeholder="e.g. Max">
+              </div>
+              <div class="form-row">
+                <div class="form-group">
+                  <label>Species</label>
+                  <select><option>Dog</option><option>Cat</option><option>Other</option></select>
+                </div>
+                <div class="form-group">
+                  <label>Breed</label>
+                  <input type="text" value="Golden Retriever">
+                </div>
+              </div>
+              <div class="form-group">
+                <label>Birth Date</label>
+                <input type="date" value="2023-01-15">
+              </div>
+              <div class="form-group">
+                <label>Profile Hash Preview</label>
+                <input type="text" class="mono" readonly value="0xa3f8c2e1…91c2d4b7">
+              </div>
+              <button type="button" class="btn-primary" style="margin-top:0" data-simulate-tx data-target="tx-register" data-fn="registerPet()">Register Pet</button>
+            </div>
+          </div>
+        </div>
+
+        <div class="grid-2">
+          <div class="card">
+            <h2>Grant Access</h2>
+            <div class="form-group">
+              <label>Authorized Wallet</label>
+              <input type="text" class="mono" placeholder="0x…" value="0x8ba1…4e2f">
+            </div>
+            <div class="form-group">
+              <label>Role</label>
+              <div class="radio-group">
+                <label><input type="radio" name="role" checked> Veterinarian</label>
+                <label><input type="radio" name="role"> Insurer</label>
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="form-group">
+                <label>Permission Scope</label>
+                <select><option>Read Health Records</option><option>Verify Claims</option></select>
+              </div>
+              <div class="form-group">
+                <label>Expiry Time</label>
+                <input type="date" value="2026-12-31">
+              </div>
+            </div>
+            <button type="button" class="btn-primary" style="margin-top:0" data-simulate-tx data-target="tx-grant" data-fn="grantAccess()">Grant Access</button>
+          </div>
+
+          <div class="card">
+            <h2>Access Status</h2>
+            <table class="data-table">
+              <thead>
+                <tr><th>Wallet</th><th>Role</th><th>Scope</th><th>Status</th></tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="mono">0x8ba1…4e2f</td>
+                  <td>Veterinarian</td>
+                  <td>Read Health Records</td>
+                  <td><span class="badge badge-active">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">0x3c91…7a1b</td>
+                  <td>Insurer</td>
+                  <td>Verify Claims</td>
+                  <td><span class="badge badge-active">Active</span></td>
+                </tr>
+                <tr>
+                  <td class="mono">0xf042…9d88</td>
+                  <td>Veterinarian</td>
+                  <td>Read Health Records</td>
+                  <td><span class="badge badge-expired">Expired</span></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="tx-feedback" id="tx-register">
+          <div class="tx-feedback-header">Transaction — PetRegistry.registerPet()</div>
+          <div class="tx-steps">
+            <div class="tx-step">Awaiting Signature</div>
+            <div class="tx-step">Pending</div>
+            <div class="tx-step">Success</div>
+          </div>
+          <div class="tx-detail">Ready to submit.</div>
+        </div>
+        <div class="tx-feedback" id="tx-grant" style="margin-top:16px">
+          <div class="tx-feedback-header">Transaction — AccessControl.grantAccess()</div>
+          <div class="tx-steps">
+            <div class="tx-step">Awaiting Signature</div>
+            <div class="tx-step">Pending</div>
+            <div class="tx-step">Success</div>
+          </div>
+          <div class="tx-detail">Ready to submit.</div>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>initAppPage('pet-access');</script>
+</body>
+</html>

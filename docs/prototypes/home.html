@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home — Petally</title>
+  <link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+  <div class="demo-banner"><strong>Demo Mode</strong> — Simulated data. Transactions are not written on-chain.</div>
+  <div class="app-layout">
+    <aside class="sidebar">
+      <div class="sidebar-brand">
+        <div class="name">Petally</div>
+        <div class="sub">A Trusted Health Passport for Every Pet</div>
+      </div>
+      <nav>
+        <a class="nav-link" data-page="home" href="home.html">Home</a>
+        <a class="nav-link" data-page="pet-access" href="pet-access.html">Pet &amp; Access</a>
+        <a class="nav-link" data-page="health-proof" href="health-proof.html">Health Proof</a>
+        <a class="nav-link" data-page="reward" href="reward.html">Reward</a>
+      </nav>
+    </aside>
+    <div class="app-main">
+      <header class="app-header">
+        <div class="header-left">
+          <span class="chip mono" id="wallet-address">0x742d…8f3a</span>
+          <span class="chip network-ok">PowerBlocks</span>
+          <label>
+            <span style="font-size:12px;color:var(--color-text-muted);margin-right:6px;">Demo Persona</span>
+            <select class="persona-select" id="demo-persona">
+              <option value="owner">Pet Owner</option>
+              <option value="ai">AI Service</option>
+              <option value="vet">Veterinarian</option>
+              <option value="insurer">Insurer</option>
+              <option value="admin">Platform Admin</option>
+            </select>
+          </label>
+        </div>
+        <button type="button" class="btn-secondary" id="btn-disconnect">Disconnect</button>
+      </header>
+      <main class="app-content">
+        <h1 class="page-title">Welcome back</h1>
+        <p class="page-desc">Follow the 8-step demo path to experience the full Petally health passport workflow.</p>
+
+        <div class="demo-steps">
+          <div class="step-pill done"><span class="num">1</span>Connect Wallet</div>
+          <div class="step-pill"><span class="num">2</span>Register Pet</div>
+          <div class="step-pill"><span class="num">3</span>AI Alert Proof</div>
+          <div class="step-pill"><span class="num">4</span>Grant Vet</div>
+          <div class="step-pill"><span class="num">5</span>Medical Proof</div>
+          <div class="step-pill"><span class="num">6</span>Grant Insurer</div>
+          <div class="step-pill"><span class="num">7</span>Verify Proof</div>
+          <div class="step-pill"><span class="num">8</span>Distribute Reward</div>
+        </div>
+
+        <div class="quick-links">
+          <a class="quick-link" href="pet-access.html">
+            <h3>Pet &amp; Access</h3>
+            <p>Register your pet and manage access permissions.</p>
+          </a>
+          <a class="quick-link" href="health-proof.html">
+            <h3>Health Proof</h3>
+            <p>Submit and verify health proofs on-chain.</p>
+          </a>
+          <a class="quick-link" href="reward.html">
+            <h3>Reward</h3>
+            <p>Distribute and view $PET contribution rewards.</p>
+          </a>
+        </div>
+      </main>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+  <script>initAppPage('home');</script>
+</body>
+</html>
